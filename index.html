@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kannada Letter Flashcards</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --ink: #222;
+      --muted: #666;
+      --accent: #7c3aed;
+      --accent-2: #f59e0b;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Noto Sans Kannada", "Tunga", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #ede9fe, transparent 35%),
+                  radial-gradient(circle at bottom right, #fef3c7, transparent 35%),
+                  var(--bg);
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 48px;
+    }
+
+    .app {
+      width: min(920px, 100%);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .status {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status.ok { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .status.fallback { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    select, button {
+      font: inherit;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      background: white;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    button:hover, select:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    button.warn {
+      background: var(--accent-2);
+      color: #1f1300;
+      border-color: var(--accent-2);
+    }
+
+    .progress {
+      margin-left: auto;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .card-wrap {
+      perspective: 1200px;
+      width: 100%;
+      height: min(520px, 62vh);
+      min-height: 420px;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(.2, .8, .2, 1);
+      cursor: pointer;
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 28px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card-face::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, 0.07);
+      top: -90px;
+      right: -90px;
+    }
+
+    .front .letter {
+      font-size: clamp(6rem, 18vw, 12rem);
+      line-height: 1;
+      font-weight: 700;
+      color: var(--accent);
+      z-index: 1;
+    }
+
+    .front .translit {
+      margin-top: 12px;
+      font-size: 1.25rem;
+      color: var(--muted);
+      z-index: 1;
+    }
+
+    .badge {
+      margin-top: 18px;
+      background: #f3e8ff;
+      color: #5b21b6;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 1;
+    }
+
+    .hint {
+      position: absolute;
+      bottom: 18px;
+      color: #999;
+      font-size: 0.85rem;
+    }
+
+    .back {
+      transform: rotateY(180deg);
+      align-items: stretch;
+      text-align: left;
+      justify-content: flex-start;
+      gap: 14px;
+    }
+
+    .back h2 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .words {
+      display: grid;
+      gap: 12px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .word {
+      border: 1px solid #eee;
+      background: #fafafa;
+      border-radius: 16px;
+      padding: 14px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .word strong {
+      font-size: 1.6rem;
+      color: #111;
+    }
+
+    .word .translit {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .word .meaning {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .bottom-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .speak-btn {
+      align-self: flex-start;
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: #3730a3;
+    }
+
+    @media (max-width: 640px) {
+      .card-face { padding: 22px; border-radius: 22px; }
+      .card-wrap { min-height: 400px; }
+      .progress { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <h1>ಕನ್ನಡ ಅಕ್ಷರ ಫ್ಲ್ಯಾಶ್‌ಕಾರ್ಡ್</h1>
+        <p class="subtitle">Learn Kannada letters and words related to each letter.</p>
+      </div>
+      <span class="status" id="sourceBadge">Loading…</span>
+    </header>
+
+    <div class="controls">
+      <select id="filter" aria-label="Filter flashcards">
+        <option value="all">All letters</option>
+        <option value="vowel">Vowels / ಸ್ವರ</option>
+        <option value="consonant">Consonants / ವ್ಯಂಜನ</option>
+      </select>
+
+      <button id="shuffleBtn">Shuffle</button>
+      <button id="resetBtn">Reset</button>
+      <button id="reloadBtn">Reload JSON</button>
+      <button id="flipBtn" class="primary">Flip card</button>
+
+      <span class="progress" id="progress">1 / 30</span>
+    </div>
+
+    <div class="card-wrap">
+      <div class="card" id="card" tabindex="0" role="button" aria-label="Flashcard. Click or press space to flip.">
+        <div class="card-face front">
+          <div class="letter" id="frontLetter">ಅ</div>
+          <div class="translit" id="frontTranslit">a</div>
+          <div class="badge" id="frontBadge">ಸ್ವರ / Vowel</div>
+          <div class="hint">Click card or press Space to flip</div>
+        </div>
+
+        <div class="card-face back">
+          <h2 id="backTitle">Words with ಅ</h2>
+          <div class="words" id="words"></div>
+          <button class="speak-btn" id="speakBtn" type="button">🔊 Speak</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-actions">
+      <button id="prevBtn">← Previous</button>
+      <button id="nextBtn">Next →</button>
+    </div>
+  </main>
+
+  <script>
+    /* ------------------------------------------------------------------
+       1) REMOTE JSON SOURCE
+       ------------------------------------------------------------------
+       Point this at any publicly accessible JSON (CORS-enabled) endpoint.
+
+       Expected shape (either a bare array, or { cards: [...] }):
+
+       [
+         {
+           "letter": "ಅ",
+           "translit": "a",
+           "category": "vowel",          // "vowel" | "consonant" (optional)
+           "words": [
+             { "kn": "ಅಮ್ಮ", "translit": "amma", "en": "mother" }
+           ]
+         }
+       ]
+
+       NOTE: If this file is opened via file://, most browsers block the
+       fetch (CORS / opaque origin). The app will then silently fall back
+       to the built-in deck below. Serve the page over http(s) for the
+       remote JSON to actually load.
+    ------------------------------------------------------------------ */
+    const JSON_URL = "https://raw.githubusercontent.com/your-user/your-repo/main/kannada-flashcards.json";
+
+    /* ------------------------------------------------------------------
+       2) FALLBACK DATA (used if the JSON fails, is empty, or malformed)
+    ------------------------------------------------------------------ */
+    const DEFAULT_DATA = [
+      {
+        letter: "ಅ", translit: "a", category: "vowel",
+        words: [
+          { kn: "ಅಮ್ಮ", translit: "amma", en: "mother" },
+          { kn: "ಅರಸ", translit: "arasa", en: "king" }
+        ]
+      },
+      {
+        letter: "ಆ", translit: "aa", category: "vowel",
+        words: [
+          { kn: "ಆನೆ", translit: "aane", en: "elephant" },
+          { kn: "ಆಟ", translit: "aata", en: "game" }
+        ]
+      },
+      {
+        letter: "ಇ", translit: "i", category: "vowel",
+        words: [
+          { kn: "ಇಲಿ", translit: "ili", en: "mouse" },
+          { kn: "ಇಟ್ಟಿಗೆ", translit: "ittige", en: "brick" }
+        ]
+      },
+      {
+        letter: "ಈ", translit: "ee", category: "vowel",
+        words: [
+          { kn: "ಈಜು", translit: "eeju", en: "swimming" },
+          { kn: "ಈಗ", translit: "eega", en: "now" }
+        ]
+      },
+      {
+        letter: "ಉ", translit: "u", category: "vowel",
+        words: [
+          { kn: "ಉಪ್ಪು", translit: "uppu", en: "salt" },
+          { kn: "ಉಡುಗೆ", translit: "uduge", en: "dress" }
+        ]
+      },
+      {
+        letter: "ಊ", translit: "oo", category: "vowel",
+        words: [
+          { kn: "ಊರು", translit: "ooru", en: "town" },
+          { kn: "ಊಟ", translit: "oota", en: "meal" }
+        ]
+      },
+      {
+        letter: "ಎ", translit: "e", category: "vowel",
+        words: [
+          { kn: "ಎಲೆ", translit: "ele", en: "leaf" },
+          { kn: "ಎಣ್ಣೆ", translit: "enne", en: "oil" }
+        ]
+      },
+      {
+        letter: "ಏ", translit: "ee", category: "vowel",
+        words: [
+          { kn: "ಏಣಿ", translit: "eni", en: "ladder" },
+          { kn: "ಏಕೆ", translit: "eke", en: "why" }
+        ]
+      },
+      {
+        letter: "ಒ", translit: "o", category: "vowel",
+        words: [
+          { kn: "ಒಂಟೆ", translit: "onte", en: "camel" },
+          { kn: "ಒಲೆ", translit: "ole", en: "stove" }
+        ]
+      },
+      {
+        letter: "ಓ", translit: "oo", category: "vowel",
+        words: [
+          { kn: "ಓಟ", translit: "ota", en: "running" },
+          { kn: "ಓದು", translit: "odu", en: "read" }
+        ]
+      },
+      {
+        letter: "ಔ", translit: "au", category: "vowel",
+        words: [
+          { kn: "ಔಷಧ", translit: "aushadha", en: "medicine" },
+          { kn: "ಔತಣ", translit: "autana", en: "feast" }
+        ]
+      },
+      {
+        letter: "ಕ", translit: "ka", category: "consonant",
+        words: [
+          { kn: "ಕಪ್ಪೆ", translit: "kappe", en: "frog" },
+          { kn: "ಕಾಡು", translit: "kaadu", en: "forest" }
+        ]
+      },
+      {
+        letter: "ಗ", translit: "ga", category: "consonant",
+        words: [
+          { kn: "ಗಿಡ", translit: "gida", en: "plant" },
+          { kn: "ಗೂಡು", translit: "goolu", en: "nest" }
+        ]
+      },
+      {
+        letter: "ಚ", translit: "cha", category: "consonant",
+        words: [
+          { kn: "ಚಿಟ್ಟೆ", translit: "chitte", en: "butterfly" },
+          { kn: "ಚಕ್ರ", translit: "chakra", en: "wheel" }
+        ]
+      },
+      {
+        letter: "ಜ", translit: "ja", category: "consonant",
+        words: [
+          { kn: "ಜೇನು", translit: "jenu", en: "honey" },
+          { kn: "ಜಲ", translit: "jala", en: "water" }
+        ]
+      },
+      {
+        letter: "ಟ", translit: "ta", category: "consonant",
+        words: [
+          { kn: "ಟಗರು", translit: "tagaru", en: "kid goat" },
+          { kn: "ಟೊಳ್ಳು", translit: "tollu", en: "hollow" }
+        ]
+      },
+      {
+        letter: "ತ", translit: "tha", category: "consonant",
+        words: [
+          { kn: "ತಾಯಿ", translit: "thaayi", en: "mother" },
+          { kn: "ತಲೆ", translit: "thale", en: "head" }
+        ]
+      },
+      {
+        letter: "ದ", translit: "da", category: "consonant",
+        words: [
+          { kn: "ದೋಣಿ", translit: "doni", en: "boat" },
+          { kn: "ದಾರಿ", translit: "daari", en: "path" }
+        ]
+      },
+      {
+        letter: "ನ", translit: "na", category: "consonant",
+        words: [
+          { kn: "ನಾಯಿ", translit: "naayi", en: "dog" },
+          { kn: "ನೀರು", translit: "neeru", en: "water" }
+        ]
+      },
+      {
+        letter: "ಪ", translit: "pa", category: "consonant",
+        words: [
+          { kn: "ಪುಸ್ತಕ", translit: "pustaka", en: "book" },
+          { kn: "ಪಕ್ಷಿ", translit: "pakshi", en: "bird" }
+        ]
+      },
+      {
+        letter: "ಬ", translit: "ba", category: "consonant",
+        words: [
+          { kn: "ಬಾಳೆ", translit: "baale", en: "banana" },
+          { kn: "ಬಾಗಿಲು", translit: "baagilu", en: "door" }
+        ]
+      },
+      {
+        letter: "ಮ", translit: "ma", category: "consonant",
+        words: [
+          { kn: "ಮನೆ", translit: "mane", en: "house" },
+          { kn: "ಮರ", translit: "mara", en: "tree" }
+        ]
+      },
+      {
+        letter: "ಯ", translit: "ya", category: "consonant",
+        words: [
+          { kn: "ಯಜ್ಞ", translit: "yajna", en: "sacrifice" },
+          { kn: "ಯುವಕ", translit: "yuvaka", en: "youth" }
+        ]
+      },
+      {
+        letter: "ರ", translit: "ra", category: "consonant",
+        words: [
+          { kn: "ರೈಲು", translit: "railu", en: "train" },
+          { kn: "ರಸ್ತೆ", translit: "raste", en: "road" }
+        ]
+      },
+      {
+        letter: "ಲ", translit: "la", category: "consonant",
+        words: [
+          { kn: "ಲತೆ", translit: "late", en: "creeper" },
+          { kn: "ಲಡ್ಡು", translit: "laddu", en: "sweet" }
+        ]
+      },
+      {
+        letter: "ವ", translit: "va", category: "consonant",
+        words: [
+          { kn: "ವನ", translit: "vana", en: "forest" },
+          { kn: "ವಾಯು", translit: "vaayu", en: "air" }
+        ]
+      },
+      {
+        letter: "ಶ", translit: "sha", category: "consonant",
+        words: [
+          { kn: "ಶಾಲೆ", translit: "shaale", en: "school" },
+          { kn: "ಶನಿ", translit: "shani", en: "Saturn" }
+        ]
+      },
+      {
+        letter: "ಸ", translit: "sa", category: "consonant",
+        words: [
+          { kn: "ಸೂರ್ಯ", translit: "soorya", en: "sun" },
+          { kn: "ಸೇಬು", translit: "sebu", en: "apple" }
+        ]
+      },
+      {
+        letter: "ಹ", translit: "ha", category: "consonant",
+        words: [
+          { kn: "ಹಣ್ಣು", translit: "hannu", en: "fruit" },
+          { kn: "ಹೂವು", translit: "hoovu", en: "flower" }
+        ]
+      }
+    ];
+
+    /* ------------------------------------------------------------------
+       3) DOM refs + state
+    ------------------------------------------------------------------ */
+    const card = document.getElementById("card");
+    const frontLetter = document.getElementById("frontLetter");
+    const frontTranslit = document.getElementById("frontTranslit");
+    const frontBadge = document.getElementById("frontBadge");
+    const backTitle = document.getElementById("backTitle");
+    const wordsEl = document.getElementById("words");
+    const progress = document.getElementById("progress");
+    const filter = document.getElementById("filter");
+    const speakBtn = document.getElementById("speakBtn");
+    const sourceBadge = document.getElementById("sourceBadge");
+
+    let allData = [];       // active dataset (remote or fallback)
+    let deck = [];          // filtered/shuffled working deck
+    let index = 0;
+    let flipped = false;
+
+    /* ------------------------------------------------------------------
+       4) DATA LOADING + VALIDATION
+    ------------------------------------------------------------------ */
+    function normalizeItem(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const letter = typeof raw.letter === "string" ? raw.letter.trim() : "";
+      if (!letter) return null;
+
+      const words = Array.isArray(raw.words)
+        ? raw.words
+            .filter(w => w && (w.kn || w.word))
+            .map(w => ({
+              kn: String(w.kn || w.word),
+              translit: String(w.translit || w.roman || ""),
+              en: String(w.en || w.meaning || "")
+            }))
+        : [];
+
+      return {
+        letter,
+        translit: String(raw.translit || raw.roman || ""),
+        category: String(raw.category || "").toLowerCase(),
+        words
+      };
+    }
+
+    function normalizeData(payload) {
+      const list = Array.isArray(payload)
+        ? payload
+        : (payload && (payload.cards || payload.data || payload.items)) || [];
+
+      if (!Array.isArray(list)) return [];
+
+      return list.map(normalizeItem).filter(item => item && item.words.length > 0);
+    }
+
+    /**
+     * Tries the remote JSON first. Returns { data, source, detail }.
+     * Never throws — always resolves to something renderable.
+     */
+    async function loadData() {
+      try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8000);
+
+        const res = await fetch(JSON_URL, {
+          cache: "no-store",
+          signal: controller.signal
+        });
+        clearTimeout(timeout);
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const payload = await res.json();
+        const data = normalizeData(payload);
+
+        if (!data.length) throw new Error("JSON contained no valid cards");
+
+        return { data, source: "json", detail: JSON_URL };
+      } catch (err) {
+        console.warn("[flashcards] Remote JSON unavailable, using fallback:", err);
+        const fallback = normalizeData(DEFAULT_DATA);
+        return { data: fallback, source: "default", detail: err.message };
+      }
+    }
+
+    function setSourceBadge(source, detail) {
+      if (source === "json") {
+        sourceBadge.textContent = "● Loaded from JSON";
+        sourceBadge.title = detail;
+        sourceBadge.className = "status ok";
+      } else {
+        sourceBadge.textContent = "● Using built-in data";
+        sourceBadge.title = `Remote JSON failed: ${detail}`;
+        sourceBadge.className = "status fallback";
+      }
+    }
+
+    /* ------------------------------------------------------------------
+       5) RENDERING
+    ------------------------------------------------------------------ */
+    function current() {
+      return deck[index];
+    }
+
+    function render() {
+      if (!deck.length) {
+        frontLetter.textContent = "—";
+        frontTranslit.textContent = "";
+        frontBadge.textContent = "No cards";
+        backTitle.textContent = "No cards";
+        wordsEl.innerHTML =
+          `<div class="word"><span class="meaning">No cards match this filter.</span></div>`;
+        progress.textContent = "0 / 0";
+        card.classList.remove("flipped");
+        return;
+      }
+
+      const item = current();
+
+      frontLetter.textContent = item.letter;
+      frontTranslit.textContent = item.translit;
+      frontBadge.textContent =
+        item.category === "vowel"
+          ? "ಸ್ವರ / Vowel"
+          : item.category === "consonant"
+            ? "ವ್ಯಂಜನ / Consonant"
+            : "ಅಕ್ಷರ / Letter";
+
+      backTitle.textContent = `Words with ${item.letter}`;
+
+      wordsEl.innerHTML = item.words.map(w => `
+        <div class="word">
+          <strong lang="kn">${w.kn}</strong>
+          <span class="translit">${w.translit}</span>
+          <span class="meaning">${w.en}</span>
+        </div>
+      `).join("");
+
+      card.classList.toggle("flipped", flipped);
+      progress.textContent = `${index + 1} / ${deck.length}`;
+    }
+
+    /* ------------------------------------------------------------------
+       6) NAVIGATION
+    ------------------------------------------------------------------ */
+    function flip() {
+      if (!deck.length) return;
+      flipped = !flipped;
+      render();
+    }
+
+    function next() {
+      if (!deck.length) return;
+      index = (index + 1) % deck.length;
+      flipped = false;
+      render();
+    }
+
+    function prev() {
+      if (!deck.length) return;
+      index = (index - 1 + deck.length) % deck.length;
+      flipped = false;
+      render();
+    }
+
+    function shuffleDeck() {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      index = 0;
+      flipped = false;
+      render();
+    }
+
+    function applyFilter() {
+      const value = filter.value;
+      deck = value === "all"
+        ? [...allData]
+        : allData.filter(item => item.category === value);
+      index = 0;
+      flipped = false;
+      render();
+    }
+
+    function speakCurrent() {
+      if (!deck.length) return;
+
+      if (!("speechSynthesis" in window)) {
+        alert("Speech synthesis is not supported in this browser.");
+        return;
+      }
+
+      const item = current();
+      const text = `${item.letter}. ${item.words.map(w => w.kn).join(", ")}`;
+
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "kn-IN";
+      utterance.rate = 0.82;
+      speechSynthesis.speak(utterance);
+    }
+
+    /* ------------------------------------------------------------------
+       7) INIT
+    ------------------------------------------------------------------ */
+    async function init() {
+      sourceBadge.textContent = "Loading…";
+      sourceBadge.className = "status";
+
+      const { data, source, detail } = await loadData();
+      allData = data;
+      setSourceBadge(source, detail);
+      applyFilter();
+    }
+
+    card.addEventListener("click", flip);
+    document.getElementById("flipBtn").addEventListener("click", flip);
+    document.getElementById("nextBtn").addEventListener("click", next);
+    document.getElementById("prevBtn").addEventListener("click", prev);
+    document.getElementById("shuffleBtn").addEventListener("click", shuffleDeck);
+    document.getElementById("resetBtn").addEventListener("click", applyFilter);
+    document.getElementById("reloadBtn").addEventListener("click", init);
+    filter.addEventListener("change", applyFilter);
+
+    speakBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      speakCurrent();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.code === "Space") {
+        event.preventDefault();
+        flip();
+      } else if (event.code === "ArrowRight") {
+        next();
+      } else if (event.code === "ArrowLeft") {
+        prev();
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>
