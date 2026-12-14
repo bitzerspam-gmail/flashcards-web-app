@@ -1,0 +1,204 @@
+[{
+        letter: "ಅ", translit: "a", category: "vowel",
+        words: [
+          { kn: "ಅಮ್ಮ", translit: "amma", en: "mother" },
+          { kn: "ಅರಸ", translit: "arasa", en: "king" }
+        ]
+      },
+      {
+        letter: "ಆ", translit: "aa", category: "vowel",
+        words: [
+          { kn: "ಆನೆ", translit: "aane", en: "elephant" },
+          { kn: "ಆಟ", translit: "aata", en: "game" }
+        ]
+      },
+      {
+        letter: "ಇ", translit: "i", category: "vowel",
+        words: [
+          { kn: "ಇಲಿ", translit: "ili", en: "mouse" },
+          { kn: "ಇಟ್ಟಿಗೆ", translit: "ittige", en: "brick" }
+        ]
+      },
+      {
+        letter: "ಈ", translit: "ee", category: "vowel",
+        words: [
+          { kn: "ಈಜು", translit: "eeju", en: "swimming" },
+          { kn: "ಈಗ", translit: "eega", en: "now" }
+        ]
+      },
+      {
+        letter: "ಉ", translit: "u", category: "vowel",
+        words: [
+          { kn: "ಉಪ್ಪು", translit: "uppu", en: "salt" },
+          { kn: "ಉಡುಗೆ", translit: "uduge", en: "dress" }
+        ]
+      },
+      {
+        letter: "ಊ", translit: "oo", category: "vowel",
+        words: [
+          { kn: "ಊರು", translit: "ooru", en: "town" },
+          { kn: "ಊಟ", translit: "oota", en: "meal" }
+        ]
+      },
+      {
+        letter: "ಎ", translit: "e", category: "vowel",
+        words: [
+          { kn: "ಎಲೆ", translit: "ele", en: "leaf" },
+          { kn: "ಎಣ್ಣೆ", translit: "enne", en: "oil" }
+        ]
+      },
+      {
+        letter: "ಏ", translit: "ee", category: "vowel",
+        words: [
+          { kn: "ಏಣಿ", translit: "eni", en: "ladder" },
+          { kn: "ಏಕೆ", translit: "eke", en: "why" }
+        ]
+      },
+      {
+        letter: "ಒ", translit: "o", category: "vowel",
+        words: [
+          { kn: "ಒಂಟೆ", translit: "onte", en: "camel" },
+          { kn: "ಒಲೆ", translit: "ole", en: "stove" }
+        ]
+      },
+      {
+        letter: "ಓ", translit: "oo", category: "vowel",
+        words: [
+          { kn: "ಓಟ", translit: "ota", en: "running" },
+          { kn: "ಓದು", translit: "odu", en: "read" }
+        ]
+      },
+      {
+        letter: "ಔ", translit: "au", category: "vowel",
+        words: [
+          { kn: "ಔಷಧ", translit: "aushadha", en: "medicine" },
+          { kn: "ಔತಣ", translit: "autana", en: "feast" }
+        ]
+      },
+      {
+        letter: "ಕ", translit: "ka", category: "consonant",
+        words: [
+          { kn: "ಕಪ್ಪೆ", translit: "kappe", en: "frog" },
+          { kn: "ಕಾಡು", translit: "kaadu", en: "forest" }
+        ]
+      },
+      {
+        letter: "ಗ", translit: "ga", category: "consonant",
+        words: [
+          { kn: "ಗಿಡ", translit: "gida", en: "plant" },
+          { kn: "ಗೂಡು", translit: "goolu", en: "nest" }
+        ]
+      },
+      {
+        letter: "ಚ", translit: "cha", category: "consonant",
+        words: [
+          { kn: "ಚಿಟ್ಟೆ", translit: "chitte", en: "butterfly" },
+          { kn: "ಚಕ್ರ", translit: "chakra", en: "wheel" }
+        ]
+      },
+      {
+        letter: "ಜ", translit: "ja", category: "consonant",
+        words: [
+          { kn: "ಜೇನು", translit: "jenu", en: "honey" },
+          { kn: "ಜಲ", translit: "jala", en: "water" }
+        ]
+      },
+      {
+        letter: "ಟ", translit: "ta", category: "consonant",
+        words: [
+          { kn: "ಟಗರು", translit: "tagaru", en: "kid goat" },
+          { kn: "ಟೊಳ್ಳು", translit: "tollu", en: "hollow" }
+        ]
+      },
+      {
+        letter: "ತ", translit: "tha", category: "consonant",
+        words: [
+          { kn: "ತಾಯಿ", translit: "thaayi", en: "mother" },
+          { kn: "ತಲೆ", translit: "thale", en: "head" }
+        ]
+      },
+      {
+        letter: "ದ", translit: "da", category: "consonant",
+        words: [
+          { kn: "ದೋಣಿ", translit: "doni", en: "boat" },
+          { kn: "ದಾರಿ", translit: "daari", en: "path" }
+        ]
+      },
+      {
+        letter: "ನ", translit: "na", category: "consonant",
+        words: [
+          { kn: "ನಾಯಿ", translit: "naayi", en: "dog" },
+          { kn: "ನೀರು", translit: "neeru", en: "water" }
+        ]
+      },
+      {
+        letter: "ಪ", translit: "pa", category: "consonant",
+        words: [
+          { kn: "ಪುಸ್ತಕ", translit: "pustaka", en: "book" },
+          { kn: "ಪಕ್ಷಿ", translit: "pakshi", en: "bird" }
+        ]
+      },
+      {
+        letter: "ಬ", translit: "ba", category: "consonant",
+        words: [
+          { kn: "ಬಾಳೆ", translit: "baale", en: "banana" },
+          { kn: "ಬಾಗಿಲು", translit: "baagilu", en: "door" }
+        ]
+      },
+      {
+        letter: "ಮ", translit: "ma", category: "consonant",
+        words: [
+          { kn: "ಮನೆ", translit: "mane", en: "house" },
+          { kn: "ಮರ", translit: "mara", en: "tree" }
+        ]
+      },
+      {
+        letter: "ಯ", translit: "ya", category: "consonant",
+        words: [
+          { kn: "ಯಜ್ಞ", translit: "yajna", en: "sacrifice" },
+          { kn: "ಯುವಕ", translit: "yuvaka", en: "youth" }
+        ]
+      },
+      {
+        letter: "ರ", translit: "ra", category: "consonant",
+        words: [
+          { kn: "ರೈಲು", translit: "railu", en: "train" },
+          { kn: "ರಸ್ತೆ", translit: "raste", en: "road" }
+        ]
+      },
+      {
+        letter: "ಲ", translit: "la", category: "consonant",
+        words: [
+          { kn: "ಲತೆ", translit: "late", en: "creeper" },
+          { kn: "ಲಡ್ಡು", translit: "laddu", en: "sweet" }
+        ]
+      },
+      {
+        letter: "ವ", translit: "va", category: "consonant",
+        words: [
+          { kn: "ವನ", translit: "vana", en: "forest" },
+          { kn: "ವಾಯು", translit: "vaayu", en: "air" }
+        ]
+      },
+      {
+        letter: "ಶ", translit: "sha", category: "consonant",
+        words: [
+          { kn: "ಶಾಲೆ", translit: "shaale", en: "school" },
+          { kn: "ಶನಿ", translit: "shani", en: "Saturn" }
+        ]
+      },
+      {
+        letter: "ಸ", translit: "sa", category: "consonant",
+        words: [
+          { kn: "ಸೂರ್ಯ", translit: "soorya", en: "sun" },
+          { kn: "ಸೇಬು", translit: "sebu", en: "apple" }
+        ]
+      },
+      {
+        letter: "ಹ", translit: "ha", category: "consonant",
+        words: [
+          { kn: "ಹಣ್ಣು", translit: "hannu", en: "fruit" },
+          { kn: "ಹೂವು", translit: "hoovu", en: "flower" }
+        ]
+      }
+    ]
